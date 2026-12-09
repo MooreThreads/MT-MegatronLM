@@ -156,6 +156,10 @@ def patch_after_import_slime() -> None:
         sys.path.insert(0, megatron_patch)
 
         _patch_slime_weight_update()
+
+        from .backends.megatron_utils import megatron_to_hf
+        from .utils import memory_utils
+
         _PATCHED = True
     finally:
         _PATCHING = False

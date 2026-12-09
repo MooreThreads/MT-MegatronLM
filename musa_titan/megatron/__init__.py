@@ -89,6 +89,8 @@ def apply_patch():
 
     import transformer_engine.pytorch
 
+    from . import memory_saver
+
     if os.getenv("ENABLE_ZERO_BUBBLE", "0") == "1":
         from . import zbb_light
         zbb_light.patch_megatron()
