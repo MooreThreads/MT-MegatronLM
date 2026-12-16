@@ -154,8 +154,11 @@ def patch_after_import_slime() -> None:
         megatron_patch = os.getenv("MEGATRON_PATH", "/home/Megatron-LM")
         sys.path.insert(0, slime_path)
         sys.path.insert(0, megatron_patch)
-
         _patch_slime_weight_update()
+
+        # HACK(@dinglei): for rl align
+        from .utils import ppo_utils
+        # HACK END
 
         from .backends.megatron_utils import megatron_to_hf
         from .utils import memory_utils

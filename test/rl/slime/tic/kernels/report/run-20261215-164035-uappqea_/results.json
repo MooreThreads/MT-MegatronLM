@@ -1,0 +1,5913 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-15T16:43:11+08:00",
+    "python": "3.12.13",
+    "torch": "2.9.0.post1",
+    "torch_musa": "2.9.0.post1+5d8a1a9",
+    "triton": "3.2.0+musa4.3.10",
+    "device": "musa:0 (MTT S5000)",
+    "repos": {
+      "Megatron-MUSA-Titan": "d1221d1",
+      "RL-Kernel": "a7a02ff",
+      "sglang": "21d82bcb59"
+    }
+  },
+  "counts": {
+    "attention": {
+      "accuracy": {
+        "passed": 24,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "batch_invariant": {
+        "passed": 11,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "other": {
+        "passed": 0,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    "gemm": {
+      "accuracy": {
+        "passed": 34,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "batch_invariant": {
+        "passed": 17,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "other": {
+        "passed": 0,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    "log_softmax": {
+      "accuracy": {
+        "passed": 3,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "batch_invariant": {
+        "passed": 2,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "other": {
+        "passed": 0,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    "rmsnorm": {
+      "accuracy": {
+        "passed": 46,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "batch_invariant": {
+        "passed": 48,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "other": {
+        "passed": 0,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    "rope": {
+      "accuracy": {
+        "passed": 84,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "batch_invariant": {
+        "passed": 14,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "other": {
+        "passed": 14,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    "swiglu": {
+      "accuracy": {
+        "passed": 8,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "batch_invariant": {
+        "passed": 3,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "other": {
+        "passed": 0,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    "topk": {
+      "accuracy": {
+        "passed": 97,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "batch_invariant": {
+        "passed": 20,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "other": {
+        "passed": 10,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "worst_mean_abs_diff": {
+    "attention": {
+      "aligned": 0.00045809242665284885
+    },
+    "gemm": {
+      "aligned": 0.0007221024478083693,
+      "megatron": 0.0007221024478083693,
+      "sglang": 0.0007221024478083693,
+      "te": 0.0007221024478083693,
+      "torch": 0.0007221024478083693
+    },
+    "log_softmax": {
+      "aligned": 6.33562651399008e-07,
+      "sglang": 6.33562651399008e-07
+    },
+    "rmsnorm": {
+      "aligned": 0.001488538355463081,
+      "megatron": 0.001488538355463081,
+      "sglang": 0.001488538355463081
+    },
+    "rope": {
+      "aligned": 0.002152269765043233,
+      "megatron": 0.0025164380178731185,
+      "sglang": 0.001653315295434607
+    },
+    "swiglu": {
+      "aligned": 0.00045006255773169784,
+      "megatron": 0.00045006255773169784,
+      "sglang_masked": 0.00045006255786464157,
+      "sglang_packed": 0.00045006255786464157
+    },
+    "topk": {
+      "aligned": 7.015647386895721e-09,
+      "megatron": 0.00017179879936350125,
+      "sglang": 7.67144202059527e-09
+    }
+  },
+  "worst_max_abs_diff": {
+    "attention": {
+      "aligned": 0.010480919420209567
+    },
+    "gemm": {
+      "aligned": 0.007811032817699015,
+      "megatron": 0.007811032817699015,
+      "sglang": 0.007811032817699015,
+      "te": 0.007811032817699015,
+      "torch": 0.007811032817699015
+    },
+    "log_softmax": {
+      "aligned": 1.5824165870981233e-06,
+      "sglang": 1.5824165870981233e-06
+    },
+    "rmsnorm": {
+      "aligned": 0.05827409300568398,
+      "megatron": 0.05827409300568398,
+      "sglang": 0.03124050049199667
+    },
+    "rope": {
+      "aligned": 0.12560237567810106,
+      "megatron": 0.13195003192810106,
+      "sglang": 0.041693908491213794
+    },
+    "swiglu": {
+      "aligned": 0.031248279613002694,
+      "megatron": 0.031248279613002694,
+      "sglang_masked": 0.031248279613002694,
+      "sglang_packed": 0.031248279613002694
+    },
+    "topk": {
+      "aligned": 7.600511531258292e-08,
+      "megatron": 0.0019301403196732014,
+      "sglang": 6.125690649172455e-08
+    }
+  },
+  "metrics": [
+    {
+      "op": "attention",
+      "case": "varlen [1]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0,
+      "max_abs_diff": 0.0,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [1]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 8.025819360187383e-08,
+      "max_abs_diff": 2.7037875249824594e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [63]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00045809242665284885,
+      "max_abs_diff": 0.00918333291738449,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [63]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 1.7362683518324653e-07,
+      "max_abs_diff": 7.551284975093608e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [64]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00045347103158788324,
+      "max_abs_diff": 0.008061790273624414,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [64]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 1.7580483401592807e-07,
+      "max_abs_diff": 6.510035372997436e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [65]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00045088321889672856,
+      "max_abs_diff": 0.009626418738747144,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [65]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 1.712942117578296e-07,
+      "max_abs_diff": 6.280506053002455e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [127]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00036091193850431295,
+      "max_abs_diff": 0.007816976305331735,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [127]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 1.9380758726805035e-07,
+      "max_abs_diff": 7.874651819506084e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [128]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00036116812702206966,
+      "max_abs_diff": 0.008017223194225487,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [128]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 1.9322007631909308e-07,
+      "max_abs_diff": 7.612171959436864e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [129]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00036253889506227,
+      "max_abs_diff": 0.008551121015453855,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [129]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 1.9875153407907593e-07,
+      "max_abs_diff": 7.9237068817406e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [255]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0002782321940365895,
+      "max_abs_diff": 0.010480919420209567,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [255]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 2.427900975994316e-07,
+      "max_abs_diff": 1.0031215378347724e-06,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [256]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00027860019240746073,
+      "max_abs_diff": 0.008926620935352236,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [256]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 2.390594832081436e-07,
+      "max_abs_diff": 1.0268444148309186e-06,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [257]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0002781350895703245,
+      "max_abs_diff": 0.008041092626670743,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [257]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 2.407671154260316e-07,
+      "max_abs_diff": 1.018204738301165e-06,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [129, 17]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0003910148725663015,
+      "max_abs_diff": 0.009385578570459963,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [129, 17]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 1.9082034823219884e-07,
+      "max_abs_diff": 8.636723318744544e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [17, 129]",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0003886955343685179,
+      "max_abs_diff": 0.009385578570459963,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "varlen [17, 129]",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 1.8988660861848198e-07,
+      "max_abs_diff": 7.932484216155444e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[1] KV=[1] p=16",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0,
+      "max_abs_diff": 0.0,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[1] KV=[1] p=16",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 9.422803222110601e-08,
+      "max_abs_diff": 3.0152909191727417e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[1, 1] KV=[127, 129] p=16",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00022651586666637863,
+      "max_abs_diff": 0.0016879083544202311,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[1, 1] KV=[127, 129] p=16",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 3.2816872955199194e-07,
+      "max_abs_diff": 6.873521680716976e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[17, 1] KV=[257, 65] p=64",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00017742703661570626,
+      "max_abs_diff": 0.002383565418463629,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[17, 1] KV=[257, 65] p=64",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 3.3062716768715737e-07,
+      "max_abs_diff": 8.145345118393266e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[129, 17] KV=[129, 17] p=64",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0003890744996251436,
+      "max_abs_diff": 0.009385578570459963,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[129, 17] KV=[129, 17] p=64",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 2.2575262184626373e-07,
+      "max_abs_diff": 7.700851476499793e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[65] KV=[255] p=32",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00017752351195996424,
+      "max_abs_diff": 0.0020686387449868615,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[65] KV=[255] p=32",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 3.39392654590521e-07,
+      "max_abs_diff": 8.72485496294928e-07,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[17] KV=[513] p=64",
+      "output": "out",
+      "impl": "aligned",
+      "mean_abs_diff": 0.000123935587298922,
+      "max_abs_diff": 0.0009810158866442875,
+      "extra": {}
+    },
+    {
+      "op": "attention",
+      "case": "kvcache Q=[17] KV=[513] p=64",
+      "output": "lse",
+      "impl": "aligned",
+      "mean_abs_diff": 3.741253968978117e-07,
+      "max_abs_diff": 8.150772252690786e-07,
+      "extra": {}
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,5120) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005138433240362334,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,5120) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005138433240362334,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,5120) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005138433240362334,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,5120) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005138433240362334,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,5120) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005138433240362334,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,5120) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005089745995739586,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,5120) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005089745995739586,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,5120) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005089745995739586,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,5120) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005089745995739586,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,5120) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005089745995739586,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,5120) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005085808511994873,
+      "max_abs_diff": 0.006213558255694807,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,5120) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005085808511994873,
+      "max_abs_diff": 0.006213558255694807,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,5120) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005085808511994873,
+      "max_abs_diff": 0.006213558255694807,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,5120) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005085808511994873,
+      "max_abs_diff": 0.006213558255694807,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,5120) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005085808511994873,
+      "max_abs_diff": 0.006213558255694807,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,5120) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005080108945533161,
+      "max_abs_diff": 0.007718723543803208,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,5120) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005080108945533161,
+      "max_abs_diff": 0.007718723543803208,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,5120) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005080108945533161,
+      "max_abs_diff": 0.007718723543803208,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,5120) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005080108945533161,
+      "max_abs_diff": 0.007718723543803208,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,5120) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005080108945533161,
+      "max_abs_diff": 0.007718723543803208,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,4096,2048) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0007221024478083693,
+      "max_abs_diff": 0.0076393137642298825,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,4096,2048) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0007221024478083693,
+      "max_abs_diff": 0.0076393137642298825,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,4096,2048) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007221024478083693,
+      "max_abs_diff": 0.0076393137642298825,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,4096,2048) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0007221024478083693,
+      "max_abs_diff": 0.0076393137642298825,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,4096,2048) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0007221024478083693,
+      "max_abs_diff": 0.0076393137642298825,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,4096,2048) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0007213959576878706,
+      "max_abs_diff": 0.007745591192815482,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,4096,2048) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0007213959576878706,
+      "max_abs_diff": 0.007745591192815482,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,4096,2048) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007213959576878706,
+      "max_abs_diff": 0.007745591192815482,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,4096,2048) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0007213959576878706,
+      "max_abs_diff": 0.007745591192815482,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,4096,2048) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0007213959576878706,
+      "max_abs_diff": 0.007745591192815482,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,4096,2048) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0007203266703521362,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,4096,2048) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0007203266703521362,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,4096,2048) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007203266703521362,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,4096,2048) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0007203266703521362,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,4096,2048) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0007203266703521362,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,4096,2048) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0007203547219974447,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,4096,2048) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0007203547219974447,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,4096,2048) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007203547219974447,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,4096,2048) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0007203547219974447,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,4096,2048) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0007203547219974447,
+      "max_abs_diff": 0.007811032817699015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,128) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005153711271882836,
+      "max_abs_diff": 0.0036406499275472015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,128) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005153711271882836,
+      "max_abs_diff": 0.0036406499275472015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,128) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005153711271882836,
+      "max_abs_diff": 0.0036406499275472015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,128) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005153711271882836,
+      "max_abs_diff": 0.0036406499275472015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,128) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005153711271882836,
+      "max_abs_diff": 0.0036406499275472015,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,128) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005085238253514317,
+      "max_abs_diff": 0.0038115967181511223,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,128) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005085238253514317,
+      "max_abs_diff": 0.0038115967181511223,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,128) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005085238253514317,
+      "max_abs_diff": 0.0038115967181511223,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,128) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005085238253514317,
+      "max_abs_diff": 0.0038115967181511223,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,128) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005085238253514317,
+      "max_abs_diff": 0.0038115967181511223,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,128) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005067763125954745,
+      "max_abs_diff": 0.003902807366102934,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,128) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005067763125954745,
+      "max_abs_diff": 0.003902807366102934,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,128) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005067763125954745,
+      "max_abs_diff": 0.003902807366102934,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,128) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005067763125954745,
+      "max_abs_diff": 0.003902807366102934,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,128) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005067763125954745,
+      "max_abs_diff": 0.003902807366102934,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,128) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005082747485024369,
+      "max_abs_diff": 0.00390754449472297,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,128) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005082747485024369,
+      "max_abs_diff": 0.00390754449472297,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,128) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005082747485024369,
+      "max_abs_diff": 0.00390754449472297,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,128) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005082747485024369,
+      "max_abs_diff": 0.00390754449472297,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,128) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005082747485024369,
+      "max_abs_diff": 0.00390754449472297,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,1536) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005152286123902622,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,1536) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005152286123902622,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,1536) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005152286123902622,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,1536) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005152286123902622,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,1536) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005152286123902622,
+      "max_abs_diff": 0.003902664000634104,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,1536) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.000507989996386801,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,1536) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.000507989996386801,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,1536) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.000507989996386801,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,1536) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.000507989996386801,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,1536) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.000507989996386801,
+      "max_abs_diff": 0.003907060367055237,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,1536) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005080021575114591,
+      "max_abs_diff": 0.004433687427081168,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,1536) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005080021575114591,
+      "max_abs_diff": 0.004433687427081168,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,1536) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005080021575114591,
+      "max_abs_diff": 0.004433687427081168,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,1536) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005080021575114591,
+      "max_abs_diff": 0.004433687427081168,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,1536) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005080021575114591,
+      "max_abs_diff": 0.004433687427081168,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,1536) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005076262336104077,
+      "max_abs_diff": 0.006722323538269848,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,1536) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005076262336104077,
+      "max_abs_diff": 0.006722323538269848,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,1536) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005076262336104077,
+      "max_abs_diff": 0.006722323538269848,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,1536) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005076262336104077,
+      "max_abs_diff": 0.006722323538269848,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,1536) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005076262336104077,
+      "max_abs_diff": 0.006722323538269848,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,768,2048) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.00030979630522927733,
+      "max_abs_diff": 0.001953223232703749,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,768,2048) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.00030979630522927733,
+      "max_abs_diff": 0.001953223232703749,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,768,2048) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00030979630522927733,
+      "max_abs_diff": 0.001953223232703749,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,768,2048) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00030979630522927733,
+      "max_abs_diff": 0.001953223232703749,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,768,2048) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00030979630522927733,
+      "max_abs_diff": 0.001953223232703749,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,768,2048) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.00031151369218574695,
+      "max_abs_diff": 0.003872317960485816,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,768,2048) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.00031151369218574695,
+      "max_abs_diff": 0.003872317960485816,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,768,2048) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00031151369218574695,
+      "max_abs_diff": 0.003872317960485816,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,768,2048) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00031151369218574695,
+      "max_abs_diff": 0.003872317960485816,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,768,2048) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00031151369218574695,
+      "max_abs_diff": 0.003872317960485816,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,768,2048) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.00031129416836879996,
+      "max_abs_diff": 0.0038748509250581264,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,768,2048) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.00031129416836879996,
+      "max_abs_diff": 0.0038748509250581264,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,768,2048) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00031129416836879996,
+      "max_abs_diff": 0.0038748509250581264,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,768,2048) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00031129416836879996,
+      "max_abs_diff": 0.0038748509250581264,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,768,2048) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00031129416836879996,
+      "max_abs_diff": 0.0038748509250581264,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,768,2048) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.000311949532077343,
+      "max_abs_diff": 0.003897477057762444,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,768,2048) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.000311949532077343,
+      "max_abs_diff": 0.003897477057762444,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,768,2048) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.000311949532077343,
+      "max_abs_diff": 0.003897477057762444,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,768,2048) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.000311949532077343,
+      "max_abs_diff": 0.003897477057762444,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,768,2048) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.000311949532077343,
+      "max_abs_diff": 0.003897477057762444,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,151936) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005116358149690815,
+      "max_abs_diff": 0.007681841612793505,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,151936) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005116358149690815,
+      "max_abs_diff": 0.007681841612793505,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,151936) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005116358149690815,
+      "max_abs_diff": 0.007681841612793505,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,151936) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005116358149690815,
+      "max_abs_diff": 0.007681841612793505,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(9,2048,151936) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005116358149690815,
+      "max_abs_diff": 0.007681841612793505,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,151936) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005082303211681599,
+      "max_abs_diff": 0.00769974640570581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,151936) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005082303211681599,
+      "max_abs_diff": 0.00769974640570581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,151936) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005082303211681599,
+      "max_abs_diff": 0.00769974640570581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,151936) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005082303211681599,
+      "max_abs_diff": 0.00769974640570581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(33,2048,151936) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005082303211681599,
+      "max_abs_diff": 0.00769974640570581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,151936) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.000508620605782681,
+      "max_abs_diff": 0.0077983249284443446,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,151936) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.000508620605782681,
+      "max_abs_diff": 0.0077983249284443446,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,151936) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.000508620605782681,
+      "max_abs_diff": 0.0077983249284443446,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,151936) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.000508620605782681,
+      "max_abs_diff": 0.0077983249284443446,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(257,2048,151936) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.000508620605782681,
+      "max_abs_diff": 0.0077983249284443446,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,151936) random",
+      "output": "output",
+      "impl": "torch",
+      "mean_abs_diff": 0.0005082741668732149,
+      "max_abs_diff": 0.00780169058998581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,151936) random",
+      "output": "output",
+      "impl": "te",
+      "mean_abs_diff": 0.0005082741668732149,
+      "max_abs_diff": 0.00780169058998581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,151936) random",
+      "output": "output",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005082741668732149,
+      "max_abs_diff": 0.00780169058998581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,151936) random",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005082741668732149,
+      "max_abs_diff": 0.00780169058998581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "gemm",
+      "case": "(1023,2048,151936) random",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005082741668732149,
+      "max_abs_diff": 0.00780169058998581,
+      "extra": {
+        "dtype": "torch.bfloat16",
+        "layout": "nt"
+      }
+    },
+    {
+      "op": "log_softmax",
+      "case": "(1, 129280)",
+      "output": "log_probs",
+      "impl": "aligned",
+      "mean_abs_diff": 6.33562651399008e-07,
+      "max_abs_diff": 1.5824165870981233e-06,
+      "extra": {}
+    },
+    {
+      "op": "log_softmax",
+      "case": "(1, 129280)",
+      "output": "log_probs",
+      "impl": "sglang",
+      "mean_abs_diff": 6.33562651399008e-07,
+      "max_abs_diff": 1.5824165870981233e-06,
+      "extra": {}
+    },
+    {
+      "op": "log_softmax",
+      "case": "(8, 129280)",
+      "output": "log_probs",
+      "impl": "aligned",
+      "mean_abs_diff": 3.629584091166076e-07,
+      "max_abs_diff": 1.5824165870981233e-06,
+      "extra": {}
+    },
+    {
+      "op": "log_softmax",
+      "case": "(8, 129280)",
+      "output": "log_probs",
+      "impl": "sglang",
+      "mean_abs_diff": 3.629584091166076e-07,
+      "max_abs_diff": 1.5824165870981233e-06,
+      "extra": {}
+    },
+    {
+      "op": "log_softmax",
+      "case": "(3, 1025)",
+      "output": "log_probs",
+      "impl": "aligned",
+      "mean_abs_diff": 1.887993492868245e-07,
+      "max_abs_diff": 8.110806284378214e-07,
+      "extra": {}
+    },
+    {
+      "op": "log_softmax",
+      "case": "(3, 1025)",
+      "output": "log_probs",
+      "impl": "sglang",
+      "mean_abs_diff": 1.887993492868245e-07,
+      "max_abs_diff": 8.110806284378214e-07,
+      "extra": {}
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (9, 2048)",
+      "output": "normalized",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0009118993359705822,
+      "max_abs_diff": 0.018319583090898206,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (9, 2048)",
+      "output": "normalized",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00091189933702561,
+      "max_abs_diff": 0.018319583090898206,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (9, 2048)",
+      "output": "normalized",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0009118993354911942,
+      "max_abs_diff": 0.018319583090898206,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (9, 2048)",
+      "output": "rstd",
+      "impl": "aligned",
+      "mean_abs_diff": 5.349527242169848e-08,
+      "max_abs_diff": 1.0320657217732787e-07,
+      "extra": {
+        "dtype": "torch.float32"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (33, 2048)",
+      "output": "normalized",
+      "impl": "megatron",
+      "mean_abs_diff": 0.000857505427043936,
+      "max_abs_diff": 0.0154814426783636,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (33, 2048)",
+      "output": "normalized",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008575054261157595,
+      "max_abs_diff": 0.0154814426783636,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (33, 2048)",
+      "output": "normalized",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0008575054270275932,
+      "max_abs_diff": 0.0154814426783636,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (33, 2048)",
+      "output": "rstd",
+      "impl": "aligned",
+      "mean_abs_diff": 3.8337974273331445e-08,
+      "max_abs_diff": 1.2656011916245546e-07,
+      "extra": {
+        "dtype": "torch.float32"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (257, 2048)",
+      "output": "normalized",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0008844728762401492,
+      "max_abs_diff": 0.03014725758360015,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (257, 2048)",
+      "output": "normalized",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008844728765479333,
+      "max_abs_diff": 0.03014725758360015,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (257, 2048)",
+      "output": "normalized",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0008844728762123492,
+      "max_abs_diff": 0.03014725758360015,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (257, 2048)",
+      "output": "rstd",
+      "impl": "aligned",
+      "mean_abs_diff": 3.767531150307224e-08,
+      "max_abs_diff": 1.458954750344077e-07,
+      "extra": {
+        "dtype": "torch.float32"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (1023, 2048)",
+      "output": "normalized",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0008775499200097867,
+      "max_abs_diff": 0.031042372355887693,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (1023, 2048)",
+      "output": "normalized",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008775499199749589,
+      "max_abs_diff": 0.031042372355887693,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (1023, 2048)",
+      "output": "normalized",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0008775499202056343,
+      "max_abs_diff": 0.031042372355887693,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "rmsnorm (1023, 2048)",
+      "output": "rstd",
+      "impl": "aligned",
+      "mean_abs_diff": 3.7800444182511854e-08,
+      "max_abs_diff": 1.6011816605931983e-07,
+      "extra": {
+        "dtype": "torch.float32"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (9, 2048)",
+      "output": "normalized",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0012743852205561095,
+      "max_abs_diff": 0.043673213691791446,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (9, 2048)",
+      "output": "residual_sum",
+      "impl": "megatron",
+      "mean_abs_diff": 0.001488538355463081,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (9, 2048)",
+      "output": "normalized",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0009099155868510203,
+      "max_abs_diff": 0.022671884566790368,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (9, 2048)",
+      "output": "residual_sum",
+      "impl": "sglang",
+      "mean_abs_diff": 0.001488538355463081,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (9, 2048)",
+      "output": "normalized",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0012743852205561095,
+      "max_abs_diff": 0.043673213691791446,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (9, 2048)",
+      "output": "residual_sum",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001488538355463081,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (9, 2048)",
+      "output": "rstd",
+      "impl": "aligned",
+      "mean_abs_diff": 3.476593190854249e-05,
+      "max_abs_diff": 6.829645018202601e-05,
+      "extra": {
+        "dtype": "torch.float32"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (33, 2048)",
+      "output": "normalized",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0011914641860701956,
+      "max_abs_diff": 0.05405123205812323,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (33, 2048)",
+      "output": "residual_sum",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0014803802389933755,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (33, 2048)",
+      "output": "normalized",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008598879133179844,
+      "max_abs_diff": 0.015623950055191571,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (33, 2048)",
+      "output": "residual_sum",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0014803802389933755,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (33, 2048)",
+      "output": "normalized",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0011914641860701956,
+      "max_abs_diff": 0.05405123205812323,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (33, 2048)",
+      "output": "residual_sum",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0014803802389933755,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (33, 2048)",
+      "output": "rstd",
+      "impl": "aligned",
+      "mean_abs_diff": 3.267472009831284e-05,
+      "max_abs_diff": 8.44752126665238e-05,
+      "extra": {
+        "dtype": "torch.float32"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (257, 2048)",
+      "output": "normalized",
+      "impl": "megatron",
+      "mean_abs_diff": 0.001232436983540482,
+      "max_abs_diff": 0.049276397974532316,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (257, 2048)",
+      "output": "residual_sum",
+      "impl": "megatron",
+      "mean_abs_diff": 0.001476852674513864,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (257, 2048)",
+      "output": "normalized",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008867382249512661,
+      "max_abs_diff": 0.03124050049199667,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (257, 2048)",
+      "output": "residual_sum",
+      "impl": "sglang",
+      "mean_abs_diff": 0.001476852674513864,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (257, 2048)",
+      "output": "normalized",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001232433792647801,
+      "max_abs_diff": 0.049276397974532316,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (257, 2048)",
+      "output": "residual_sum",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001476852674513864,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (257, 2048)",
+      "output": "rstd",
+      "impl": "aligned",
+      "mean_abs_diff": 4.1640341242838295e-05,
+      "max_abs_diff": 0.00020023092373855356,
+      "extra": {
+        "dtype": "torch.float32"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (1023, 2048)",
+      "output": "normalized",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00122133594111491,
+      "max_abs_diff": 0.05827409300568398,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (1023, 2048)",
+      "output": "residual_sum",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0014748088583856163,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (1023, 2048)",
+      "output": "normalized",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008773028631457522,
+      "max_abs_diff": 0.031147051184889918,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (1023, 2048)",
+      "output": "residual_sum",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0014748088583856163,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (1023, 2048)",
+      "output": "normalized",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0012213355512272358,
+      "max_abs_diff": 0.05827409300568398,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (1023, 2048)",
+      "output": "residual_sum",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0014748088583856163,
+      "max_abs_diff": 0.015625,
+      "extra": {
+        "dtype": "torch.bfloat16"
+      }
+    },
+    {
+      "op": "rmsnorm",
+      "case": "fused (1023, 2048)",
+      "output": "rstd",
+      "impl": "aligned",
+      "mean_abs_diff": 3.880747931602463e-05,
+      "max_abs_diff": 0.00018862248384765579,
+      "extra": {
+        "dtype": "torch.float32"
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0007315349036018837,
+      "max_abs_diff": 0.01948908250493142,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0007241485217597776,
+      "max_abs_diff": 0.014173174168287339,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00026276544359599125,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0001426995709797754,
+      "max_abs_diff": 0.001893024663138454,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0006252144076987553,
+      "max_abs_diff": 0.012241553574139807,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00060918054119434,
+      "max_abs_diff": 0.01100509617870049,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00026276544359599125,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0001426995709797754,
+      "max_abs_diff": 0.001893024663138454,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0006252144076987553,
+      "max_abs_diff": 0.012241553574139807,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00060918054119434,
+      "max_abs_diff": 0.01100509617870049,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00026276544359599125,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 prefix",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0001426995709797754,
+      "max_abs_diff": 0.001893024663138454,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0009271370252247115,
+      "max_abs_diff": 0.01948908250493142,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0009006154869166393,
+      "max_abs_diff": 0.015251822127694048,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00033267551195967864,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00021077105593930853,
+      "max_abs_diff": 0.0019230433229219246,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007867432386385862,
+      "max_abs_diff": 0.0144467553797063,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007780641502653494,
+      "max_abs_diff": 0.013471681504463984,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00033267551195967864,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00021077103826468415,
+      "max_abs_diff": 0.0019230433229219246,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0007867470680047444,
+      "max_abs_diff": 0.0144467553797063,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0007780652936580301,
+      "max_abs_diff": 0.013471681504463984,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00033267551195967864,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 prefix",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00021077105593930853,
+      "max_abs_diff": 0.0019230433229219246,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0011814633581912122,
+      "max_abs_diff": 0.036602666665872974,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0011784177391498387,
+      "max_abs_diff": 0.02430329085503713,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00043402405753682955,
+      "max_abs_diff": 0.001952348228517975,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0003071307005897906,
+      "max_abs_diff": 0.0019619234320926715,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0009890271913167775,
+      "max_abs_diff": 0.01877978031742611,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0009892256739125805,
+      "max_abs_diff": 0.013859660697090881,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0004340222663489628,
+      "max_abs_diff": 0.001952348228517975,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00030712320426598875,
+      "max_abs_diff": 0.0019539012542980627,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0009890063356931258,
+      "max_abs_diff": 0.01877978031742611,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0009891336101870891,
+      "max_abs_diff": 0.013859660697090881,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00043402405753682955,
+      "max_abs_diff": 0.001952348228517975,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 prefix",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0003071307005897906,
+      "max_abs_diff": 0.0019619234320926715,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0013413106026434745,
+      "max_abs_diff": 0.036602666665872974,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0013381897650960946,
+      "max_abs_diff": 0.032105204818699384,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005006532243195624,
+      "max_abs_diff": 0.0019991291241232556,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00037256355078245953,
+      "max_abs_diff": 0.001977817070911825,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0011130077619419146,
+      "max_abs_diff": 0.023162954857328444,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0011107382122367822,
+      "max_abs_diff": 0.017498353966485247,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0005006117012338171,
+      "max_abs_diff": 0.00197326883754545,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0003725186707247137,
+      "max_abs_diff": 0.001960733706804718,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0011129987745239604,
+      "max_abs_diff": 0.023162954857328444,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0011107712540345555,
+      "max_abs_diff": 0.017498353966485247,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0005006532243195624,
+      "max_abs_diff": 0.0019991291241232556,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 prefix",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00037256355078245953,
+      "max_abs_diff": 0.001977817070911825,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005953877129333671,
+      "max_abs_diff": 0.01905682209277426,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0005785236556125297,
+      "max_abs_diff": 0.017713154388945274,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00021313178489686124,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00011684443183961349,
+      "max_abs_diff": 0.001893024663138454,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.000514278684509296,
+      "max_abs_diff": 0.01242502810972912,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0004975155542412295,
+      "max_abs_diff": 0.011768524775546574,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00021313178489686124,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00011684443183961349,
+      "max_abs_diff": 0.001893024663138454,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.000514278684509296,
+      "max_abs_diff": 0.01242502810972912,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0004975155542412295,
+      "max_abs_diff": 0.011768524775546574,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00021313178489686124,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 packed",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00011684443183961349,
+      "max_abs_diff": 0.001893024663138454,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0008395268049894545,
+      "max_abs_diff": 0.02105899151972146,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0008147205654777428,
+      "max_abs_diff": 0.019556198507904465,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00029662111460828137,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00017575788248166646,
+      "max_abs_diff": 0.0019199653475820977,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007131436725112046,
+      "max_abs_diff": 0.014361914872595527,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007005863630927921,
+      "max_abs_diff": 0.012643116166480173,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00029662111460828137,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00017575786480704208,
+      "max_abs_diff": 0.0019199653475820977,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.000713141452374144,
+      "max_abs_diff": 0.014361914872595527,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0007005863630927921,
+      "max_abs_diff": 0.012643116166480173,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00029662111460828137,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 packed",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00017575788248166646,
+      "max_abs_diff": 0.0019199653475820977,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0011039491070528116,
+      "max_abs_diff": 0.026928978567818618,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0010984964232046402,
+      "max_abs_diff": 0.019787960164169505,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00040129626802211333,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.000276795672152311,
+      "max_abs_diff": 0.0019539012542980627,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0009256280375528847,
+      "max_abs_diff": 0.016077624418350922,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00092377373285116,
+      "max_abs_diff": 0.02057020721417757,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0004012958052563505,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0002767946024612972,
+      "max_abs_diff": 0.0019539012542980627,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0009256293040765277,
+      "max_abs_diff": 0.016077624418350922,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0009237753011164718,
+      "max_abs_diff": 0.02057020721417757,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00040129626802211333,
+      "max_abs_diff": 0.0019507884768554806,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 packed",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.000276795672152311,
+      "max_abs_diff": 0.0019539012542980627,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0012669203885661549,
+      "max_abs_diff": 0.036602666665872974,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.001264975090224983,
+      "max_abs_diff": 0.032105204818699384,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00046952861956879696,
+      "max_abs_diff": 0.0019876340887804433,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00034224786419295266,
+      "max_abs_diff": 0.001977817070911825,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0010548227163673196,
+      "max_abs_diff": 0.022160468376084097,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0010513097806022318,
+      "max_abs_diff": 0.01665004400717862,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0004695151674847823,
+      "max_abs_diff": 0.001953213548011812,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.00034222912016523046,
+      "max_abs_diff": 0.0019539012542980627,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0010548560980201205,
+      "max_abs_diff": 0.022160468376084097,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0010512091297964978,
+      "max_abs_diff": 0.01665004400717862,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00046952861956879696,
+      "max_abs_diff": 0.0019876340887804433,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 packed",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00034224786419295266,
+      "max_abs_diff": 0.001977817070911825,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0025149756048138128,
+      "max_abs_diff": 0.0846915136578823,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0025161357123600074,
+      "max_abs_diff": 0.06675490129387437,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0012368090888065291,
+      "max_abs_diff": 0.025427846314759174,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0014086152217892582,
+      "max_abs_diff": 0.02982634644639945,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.001653315295434607,
+      "max_abs_diff": 0.028913059907873073,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0016519684390130407,
+      "max_abs_diff": 0.022393040215468618,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0009031138022909976,
+      "max_abs_diff": 0.008135601141813442,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0009320261077050123,
+      "max_abs_diff": 0.007053287900766023,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0021478568639337055,
+      "max_abs_diff": 0.0846915136578823,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.002147000599204155,
+      "max_abs_diff": 0.06675490129387437,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0012368090888065291,
+      "max_abs_diff": 0.025427846314759174,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 high",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0014086152217892582,
+      "max_abs_diff": 0.02982634644639945,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0025135820546736453,
+      "max_abs_diff": 0.12093556081704904,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0025164380178731185,
+      "max_abs_diff": 0.08484595661107219,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0013085765688848616,
+      "max_abs_diff": 0.030763049402772163,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0013064186350519257,
+      "max_abs_diff": 0.02982634644639945,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0016131941651728523,
+      "max_abs_diff": 0.025765262616622486,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0015996368842439497,
+      "max_abs_diff": 0.024047459472904542,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008740361028482437,
+      "max_abs_diff": 0.008135601141813442,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.000871537720709041,
+      "max_abs_diff": 0.007382837119463859,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0021490165952096963,
+      "max_abs_diff": 0.11702931081704904,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.002147601313778695,
+      "max_abs_diff": 0.08777564411107219,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0013085765688848616,
+      "max_abs_diff": 0.030763049402772163,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 high",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0013064186350519257,
+      "max_abs_diff": 0.02982634644639945,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0025140221228582425,
+      "max_abs_diff": 0.13195003192810106,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0025012084315772527,
+      "max_abs_diff": 0.1004681685613702,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0013127538183931703,
+      "max_abs_diff": 0.03150487881840572,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0012915665430549622,
+      "max_abs_diff": 0.03139923608950353,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0016223813573234026,
+      "max_abs_diff": 0.0326581653975726,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0016219152705137761,
+      "max_abs_diff": 0.030846876875591622,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008657339040128084,
+      "max_abs_diff": 0.008608000158704054,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008647408801855085,
+      "max_abs_diff": 0.00904178203934597,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.002152269765043233,
+      "max_abs_diff": 0.12560237567810106,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0021449579389074126,
+      "max_abs_diff": 0.10223480316294054,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0013127538183931703,
+      "max_abs_diff": 0.03150487881840572,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 high",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0012915665430549622,
+      "max_abs_diff": 0.03139923608950353,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0025035509427417057,
+      "max_abs_diff": 0.12318187088136967,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.002497525907822943,
+      "max_abs_diff": 0.11944254846199354,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.001304431764710154,
+      "max_abs_diff": 0.03150487881840572,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0013015344212617482,
+      "max_abs_diff": 0.03139923608950353,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0016209525888928407,
+      "max_abs_diff": 0.041693908491213794,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0016187397728840704,
+      "max_abs_diff": 0.0320011306313579,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008657976561049448,
+      "max_abs_diff": 0.0091022916892608,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008669900631985214,
+      "max_abs_diff": 0.00904178203934597,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0021507933067241186,
+      "max_abs_diff": 0.12025063222417681,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.002145092180340841,
+      "max_abs_diff": 0.11944254846199354,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001304431764710154,
+      "max_abs_diff": 0.03150487881840572,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 high",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0013015344212617482,
+      "max_abs_diff": 0.03139923608950353,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.002229017643202346,
+      "max_abs_diff": 0.06883142571414735,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0022125087693150376,
+      "max_abs_diff": 0.05232080419596563,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.001122569833123155,
+      "max_abs_diff": 0.02350649604236689,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.001012708639395356,
+      "max_abs_diff": 0.02698673034879598,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.001550980874706051,
+      "max_abs_diff": 0.01965713420331139,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.001586562390209539,
+      "max_abs_diff": 0.01438847746001981,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008503157757977202,
+      "max_abs_diff": 0.006507031757769011,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007540791276425922,
+      "max_abs_diff": 0.004704734889329432,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001863065115073407,
+      "max_abs_diff": 0.06883142571414735,
+      "extra": {
+        "shape": [
+          9,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0018996249889301356,
+      "max_abs_diff": 0.05028849401422664,
+      "extra": {
+        "shape": [
+          9,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001122569833123155,
+      "max_abs_diff": 0.02350649604236689,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=9 random",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001012708639395356,
+      "max_abs_diff": 0.02698673034879598,
+      "extra": {
+        "shape": [
+          9,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0021295801156835273,
+      "max_abs_diff": 0.10478929198387377,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0021194750397123025,
+      "max_abs_diff": 0.08459006500382005,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0010432357725538972,
+      "max_abs_diff": 0.02350649604236689,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0009306012759680505,
+      "max_abs_diff": 0.028590350368332323,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.001519857430860123,
+      "max_abs_diff": 0.021588063662464574,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.001503338333463975,
+      "max_abs_diff": 0.0170282575171532,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008355649802299139,
+      "max_abs_diff": 0.007165031100048236,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007066722724889309,
+      "max_abs_diff": 0.008269271708011922,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001779933672405899,
+      "max_abs_diff": 0.10478929198387377,
+      "extra": {
+        "shape": [
+          33,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0017594458042959273,
+      "max_abs_diff": 0.08459006500382005,
+      "extra": {
+        "shape": [
+          33,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0010432357725538972,
+      "max_abs_diff": 0.02350649604236689,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=33 random",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0009306012759680505,
+      "max_abs_diff": 0.028590350368332323,
+      "extra": {
+        "shape": [
+          33,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0021146008804984024,
+      "max_abs_diff": 0.10478929198387377,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.002109736692896615,
+      "max_abs_diff": 0.06760051033624748,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.001053578724163803,
+      "max_abs_diff": 0.030417266581922817,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.000925411242294893,
+      "max_abs_diff": 0.028743964147394552,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0015155322830925667,
+      "max_abs_diff": 0.030889485025805907,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0015168141074397108,
+      "max_abs_diff": 0.024544112069704527,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008413326857169449,
+      "max_abs_diff": 0.008791107273797144,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007100457752899202,
+      "max_abs_diff": 0.008269271708011922,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0017683527652841223,
+      "max_abs_diff": 0.10478929198387377,
+      "extra": {
+        "shape": [
+          257,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001767905861661861,
+      "max_abs_diff": 0.06760051033624748,
+      "extra": {
+        "shape": [
+          257,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.001053578724163803,
+      "max_abs_diff": 0.030417266581922817,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=257 random",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.000925411242294893,
+      "max_abs_diff": 0.028743964147394552,
+      "extra": {
+        "shape": [
+          257,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "query",
+      "impl": "megatron",
+      "mean_abs_diff": 0.002104915846998652,
+      "max_abs_diff": 0.11442397685368905,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "key",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0021030056756187947,
+      "max_abs_diff": 0.09794534598301075,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "cos",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0010389234301751745,
+      "max_abs_diff": 0.030417266581922817,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "sin",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0009175850838559187,
+      "max_abs_diff": 0.030275899606586755,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "query",
+      "impl": "sglang",
+      "mean_abs_diff": 0.001514618028222085,
+      "max_abs_diff": 0.030889485025805907,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "key",
+      "impl": "sglang",
+      "mean_abs_diff": 0.001514379951422397,
+      "max_abs_diff": 0.026991832100591306,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "cos",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0008339738335238124,
+      "max_abs_diff": 0.008791107273797144,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "sin",
+      "impl": "sglang",
+      "mean_abs_diff": 0.0007087980099317548,
+      "max_abs_diff": 0.008269271708011922,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "query",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0017602938449600496,
+      "max_abs_diff": 0.11442397685368905,
+      "extra": {
+        "shape": [
+          1023,
+          32,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "key",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0017596585996877316,
+      "max_abs_diff": 0.10087503348301075,
+      "extra": {
+        "shape": [
+          1023,
+          4,
+          128
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "cos",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0010389234301751745,
+      "max_abs_diff": 0.030417266581922817,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "rope",
+      "case": "T=1023 random",
+      "output": "sin",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0009175850838559187,
+      "max_abs_diff": 0.030275899606586755,
+      "extra": {
+        "shape": [
+          1023,
+          64
+        ]
+      }
+    },
+    {
+      "op": "swiglu",
+      "case": "M=8",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00044251365473353953,
+      "max_abs_diff": 0.015430655122726122,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=8",
+      "output": "output",
+      "impl": "sglang_packed",
+      "mean_abs_diff": 0.00044251365473353953,
+      "max_abs_diff": 0.015430655122726122,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=8",
+      "output": "output",
+      "impl": "sglang_masked",
+      "mean_abs_diff": 0.00044251365473353953,
+      "max_abs_diff": 0.015430655122726122,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=8",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00044251365473353953,
+      "max_abs_diff": 0.015430655122726122,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=32",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0004440506961673001,
+      "max_abs_diff": 0.022238838742165257,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=32",
+      "output": "output",
+      "impl": "sglang_packed",
+      "mean_abs_diff": 0.0004440506961673001,
+      "max_abs_diff": 0.022238838742165257,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=32",
+      "output": "output",
+      "impl": "sglang_masked",
+      "mean_abs_diff": 0.0004440506961673001,
+      "max_abs_diff": 0.022238838742165257,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=32",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0004440506961673001,
+      "max_abs_diff": 0.022238838742165257,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=512",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00045006255773169784,
+      "max_abs_diff": 0.025556782230029995,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=512",
+      "output": "output",
+      "impl": "sglang_packed",
+      "mean_abs_diff": 0.00045006255786464157,
+      "max_abs_diff": 0.025556782230029995,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=512",
+      "output": "output",
+      "impl": "sglang_masked",
+      "mean_abs_diff": 0.00045006255786464157,
+      "max_abs_diff": 0.025556782230029995,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=512",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00045006255773169784,
+      "max_abs_diff": 0.025556782230029995,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=1024",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00044970561909601236,
+      "max_abs_diff": 0.02591887446397756,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=1024",
+      "output": "output",
+      "impl": "sglang_packed",
+      "mean_abs_diff": 0.00044970561916836085,
+      "max_abs_diff": 0.02591887446397756,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=1024",
+      "output": "output",
+      "impl": "sglang_masked",
+      "mean_abs_diff": 0.00044970561916836085,
+      "max_abs_diff": 0.02591887446397756,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=1024",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00044970561909601236,
+      "max_abs_diff": 0.02591887446397756,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=4096",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0004490169713850034,
+      "max_abs_diff": 0.03080414497091155,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=4096",
+      "output": "output",
+      "impl": "sglang_packed",
+      "mean_abs_diff": 0.00044901697146799757,
+      "max_abs_diff": 0.03080414497091155,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=4096",
+      "output": "output",
+      "impl": "sglang_masked",
+      "mean_abs_diff": 0.00044901697146799757,
+      "max_abs_diff": 0.03080414497091155,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=4096",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.0004490169713850034,
+      "max_abs_diff": 0.03080414497091155,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=131072",
+      "output": "output",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00044856501568180584,
+      "max_abs_diff": 0.031248279613002694,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=131072",
+      "output": "output",
+      "impl": "sglang_packed",
+      "mean_abs_diff": 0.000448565015814386,
+      "max_abs_diff": 0.031248279613002694,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=131072",
+      "output": "output",
+      "impl": "sglang_masked",
+      "mean_abs_diff": 0.000448565015814386,
+      "max_abs_diff": 0.031248279613002694,
+      "extra": {}
+    },
+    {
+      "op": "swiglu",
+      "case": "M=131072",
+      "output": "output",
+      "impl": "aligned",
+      "mean_abs_diff": 0.00044856501568180584,
+      "max_abs_diff": 0.031248279613002694,
+      "extra": {}
+    },
+    {
+      "op": "topk",
+      "case": "(9, 80)",
+      "output": "weights",
+      "impl": "megatron",
+      "mean_abs_diff": 8.793396502800887e-05,
+      "max_abs_diff": 0.0004383302274692247,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 63
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(9, 80)",
+      "output": "weights",
+      "impl": "sglang",
+      "mean_abs_diff": 4.050298536101634e-09,
+      "max_abs_diff": 4.4821752365198364e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 63
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(9, 80)",
+      "output": "weights",
+      "impl": "aligned",
+      "mean_abs_diff": 4.050298536101634e-09,
+      "max_abs_diff": 4.4821752365198364e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 63
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(9, 128)",
+      "output": "weights",
+      "impl": "megatron",
+      "mean_abs_diff": 0.0001643689835392462,
+      "max_abs_diff": 0.0013335095348258053,
+      "extra": {
+        "id_slot_mismatches": 2,
+        "id_set_mismatch_rows": 0,
+        "elements": 72
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(9, 128)",
+      "output": "weights",
+      "impl": "sglang",
+      "mean_abs_diff": 7.67144202059527e-09,
+      "max_abs_diff": 6.125690649172455e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 72
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(9, 128)",
+      "output": "weights",
+      "impl": "aligned",
+      "mean_abs_diff": 6.550675510518121e-09,
+      "max_abs_diff": 2.5182734009199237e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 72
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(33, 80)",
+      "output": "weights",
+      "impl": "megatron",
+      "mean_abs_diff": 7.583880148660903e-05,
+      "max_abs_diff": 0.0006660874080003931,
+      "extra": {
+        "id_slot_mismatches": 6,
+        "id_set_mismatch_rows": 0,
+        "elements": 231
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(33, 80)",
+      "output": "weights",
+      "impl": "sglang",
+      "mean_abs_diff": 2.9192073695658195e-09,
+      "max_abs_diff": 4.4821752365198364e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 231
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(33, 80)",
+      "output": "weights",
+      "impl": "aligned",
+      "mean_abs_diff": 2.9192073695658195e-09,
+      "max_abs_diff": 4.4821752365198364e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 231
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(33, 128)",
+      "output": "weights",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00016028894933866792,
+      "max_abs_diff": 0.0013335095348258053,
+      "extra": {
+        "id_slot_mismatches": 19,
+        "id_set_mismatch_rows": 1,
+        "elements": 264
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(33, 128)",
+      "output": "weights",
+      "impl": "sglang",
+      "mean_abs_diff": 6.800961747522518e-09,
+      "max_abs_diff": 6.125690649172455e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 264
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(33, 128)",
+      "output": "weights",
+      "impl": "aligned",
+      "mean_abs_diff": 7.015647386895721e-09,
+      "max_abs_diff": 4.0303304582600674e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 264
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(257, 80)",
+      "output": "weights",
+      "impl": "megatron",
+      "mean_abs_diff": 7.214523918392784e-05,
+      "max_abs_diff": 0.0006660874080003931,
+      "extra": {
+        "id_slot_mismatches": 69,
+        "id_set_mismatch_rows": 11,
+        "elements": 1799
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(257, 80)",
+      "output": "weights",
+      "impl": "sglang",
+      "mean_abs_diff": 2.3950817842062333e-09,
+      "max_abs_diff": 4.4821752365198364e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 1799
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(257, 80)",
+      "output": "weights",
+      "impl": "aligned",
+      "mean_abs_diff": 2.3950817842062333e-09,
+      "max_abs_diff": 4.4821752365198364e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 1799
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(257, 128)",
+      "output": "weights",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00017111353504591282,
+      "max_abs_diff": 0.0013335095348258053,
+      "extra": {
+        "id_slot_mismatches": 109,
+        "id_set_mismatch_rows": 9,
+        "elements": 2056
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(257, 128)",
+      "output": "weights",
+      "impl": "sglang",
+      "mean_abs_diff": 6.385350099569679e-09,
+      "max_abs_diff": 6.125690649172455e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 2056
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(257, 128)",
+      "output": "weights",
+      "impl": "aligned",
+      "mean_abs_diff": 6.504550563096134e-09,
+      "max_abs_diff": 6.542271352438789e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 2056
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(1023, 80)",
+      "output": "weights",
+      "impl": "megatron",
+      "mean_abs_diff": 7.146184218500966e-05,
+      "max_abs_diff": 0.0008388435172215214,
+      "extra": {
+        "id_slot_mismatches": 270,
+        "id_set_mismatch_rows": 35,
+        "elements": 7161
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(1023, 80)",
+      "output": "weights",
+      "impl": "sglang",
+      "mean_abs_diff": 2.3310466740217707e-09,
+      "max_abs_diff": 4.4821752365198364e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 7161
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(1023, 80)",
+      "output": "weights",
+      "impl": "aligned",
+      "mean_abs_diff": 2.3310466740217707e-09,
+      "max_abs_diff": 4.4821752365198364e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 7161
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(1023, 128)",
+      "output": "weights",
+      "impl": "megatron",
+      "mean_abs_diff": 0.00017179879936350125,
+      "max_abs_diff": 0.0019301403196732014,
+      "extra": {
+        "id_slot_mismatches": 415,
+        "id_set_mismatch_rows": 34,
+        "elements": 8184
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(1023, 128)",
+      "output": "weights",
+      "impl": "sglang",
+      "mean_abs_diff": 6.992456903833519e-09,
+      "max_abs_diff": 6.125690649172455e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 8184
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(1023, 128)",
+      "output": "weights",
+      "impl": "aligned",
+      "mean_abs_diff": 6.574049753585381e-09,
+      "max_abs_diff": 7.600511531258292e-08,
+      "extra": {
+        "id_slot_mismatches": 0,
+        "id_set_mismatch_rows": 0,
+        "elements": 8184
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(1, 80)",
+      "output": "probs",
+      "impl": "aligned",
+      "mean_abs_diff": 1.862645142292063e-10,
+      "max_abs_diff": 1.862645142292063e-10,
+      "extra": {
+        "id_slot_mismatches": null,
+        "id_set_mismatch_rows": null,
+        "elements": null
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(31, 80)",
+      "output": "probs",
+      "impl": "aligned",
+      "mean_abs_diff": 5.706551568527602e-10,
+      "max_abs_diff": 6.507405780897813e-08,
+      "extra": {
+        "id_slot_mismatches": null,
+        "id_set_mismatch_rows": null,
+        "elements": null
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(33, 80)",
+      "output": "probs",
+      "impl": "aligned",
+      "mean_abs_diff": 5.596488470355372e-10,
+      "max_abs_diff": 6.507405780897813e-08,
+      "extra": {
+        "id_slot_mismatches": null,
+        "id_set_mismatch_rows": null,
+        "elements": null
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(4096, 80)",
+      "output": "probs",
+      "impl": "aligned",
+      "mean_abs_diff": 6.075815977752679e-10,
+      "max_abs_diff": 6.507405780897813e-08,
+      "extra": {
+        "id_slot_mismatches": null,
+        "id_set_mismatch_rows": null,
+        "elements": null
+      }
+    },
+    {
+      "op": "topk",
+      "case": "(16384, 80)",
+      "output": "probs",
+      "impl": "aligned",
+      "mean_abs_diff": 6.047607482129094e-10,
+      "max_abs_diff": 6.507405780897813e-08,
+      "extra": {
+        "id_slot_mismatches": null,
+        "id_set_mismatch_rows": null,
+        "elements": null
+      }
+    }
+  ],
+  "non_passing": []
+}

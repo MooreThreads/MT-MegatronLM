@@ -123,6 +123,9 @@ def apply_patch():
     from .profiling_annotation import core_pipeline_parallel_schedules
     from . import yarn_rotary_pos_embedding
     from . import ckpt_torch_dist
+    from .core.models.common.embeddings import rope_utils
+    from .core.transformer import multi_latent_attention
+    from .core.transformer.moe import moe_layer, token_dispatcher
 
     def set_jit_fusion_options(tp_size=None):
         pass

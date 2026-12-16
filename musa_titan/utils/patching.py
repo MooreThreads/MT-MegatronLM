@@ -19,22 +19,24 @@ def replace_attr(owner,
             replacement, 
             *, 
             reason, 
-            commits, 
+            commits=None,
             authored, 
             upstream_path, 
             current_path, 
             aliases=(), 
             commit_branch_verified=False):
-    """Replace a callable and log its development baseline and runtime commits.
+    """Replace a callable and log its development baseline and any supplied runtime versions.
 
     authored records author, modified_date date, and upstream branch/commit/commit_date.
-    Keep it fixed in current_path; commits describes the environment running the patch.
+    commits optionally records runtime versions for a subset of those frameworks.
     """
 
     # 1. Verify provenance before changing anything. Never infer the development
     # baseline from runtime HEAD: the patch may have been written much earlier.
-    if not reason.strip() or not commits or not all(commits.values()):
-        raise ValueError("Patch reason and upstream commits are required")
+    if not reason.strip():
+        raise ValueError("Patch reason is required")
+    if commits is not None and (not commits or not all(commits.values())):
+        raise ValueError("Runtime commits must be non-empty")
     if not upstream_path.endswith("." + name):
         raise ValueError("upstream_path must be the full dotted path of the replaced function")
     if not current_path or Path(current_path).is_absolute() or ".." in Path(current_path).parts:
@@ -43,8 +45,8 @@ def replace_attr(owner,
         raise ValueError("authored requires author and modified_date date")
     upstream = authored.get("upstream", {})
     if commit_branch_verified:
-        if upstream.keys() != commits.keys():
-            raise ValueError("authored.upstream and commits must list the same frameworks")
+        if not upstream or (commits and not commits.keys() <= upstream.keys()):
+            raise ValueError("authored.upstream must cover the supplied runtime frameworks")
         for repo, revision in upstream.items():
             if not all(revision.get(field, "").strip() for field in ("branch", "commit", "commit_date")):
                 raise ValueError(f"{repo}: branch, commit, and commit_date are required")
@@ -67,7 +69,9 @@ def replace_attr(owner,
 
     # 4. Print only after replacement succeeds. Separate the recorded baseline
     # from runtime versions; neither is a guarantee of compatibility.
-    revisions = ", ".join(f"{repo}@{commit}" for repo, commit in commits.items())
+    runtime = ""
+    if commits:
+        runtime = "\n  runtime: " + ", ".join(f"{repo}@{commit}" for repo, commit in commits.items())
     baseline = "\n".join(
         f"    {repo}: branch={revision['branch']}, commit={revision['commit']}, "
         f"commit_date={revision['commit_date']}"
@@ -79,8 +83,7 @@ def replace_attr(owner,
         f"  current_path: {current_path}\n"
         f"  author: {authored['author']}\n"
         f"  modified_date: {authored['modified_date']}\n"
-        f"  authored against:\n{baseline}\n"
-        f"  runtime: {revisions}",
+        f"  authored against:\n{baseline}{runtime}",
         flush=True,
     )
     return original

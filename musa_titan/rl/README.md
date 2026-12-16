@@ -34,3 +34,6 @@ Putting this repository first on `PYTHONPATH` also loads the repo-root
 `sitecustomize.py`, which calls `apply_rl_patch()` when one of those markers is
 set. That covers Ray workers and SGLang/Megatron child processes without adding
 a slime or miles `sitecustomize.py`.
+
+Set `USE_RL_ALIGNED_LOG_PROB=1` before startup to enable aligned log-probability
+scoring in Slime. Unset or `0` keeps its native scorer.

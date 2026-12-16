@@ -36,7 +36,6 @@ def _load_rl(monkeypatch):
 @pytest.fixture
 def rl_mod(monkeypatch):
     module = _load_rl(monkeypatch)
-    monkeypatch.setattr(module, "_SLIME_PATCH_APPLIED", False)
     monkeypatch.setattr(module, "_MILES_PATCH_APPLIED", False)
     monkeypatch.setattr(module, "_VERL_PATCH_APPLIED", False)
     monkeypatch.delenv("SLIME_MUSA_PATCH_AT_STARTUP", raising=False)
@@ -57,12 +56,12 @@ def test_slime_opt_in_installs_hooks(rl_mod, monkeypatch, value):
     called = []
     fake = ModuleType("musa_titan.rl.slime_musa")
     fake.patch_after_import_slime = lambda: called.append("slime")
-    monkeypatch.setitem(sys.modules, "musa_titan.rl.slime_musa", fake)
+    monkeypatch.setitem(sys.modules, fake.__name__, fake)
     monkeypatch.setenv("SLIME_MUSA_PATCH_AT_STARTUP", value)
 
     assert rl_mod.apply_patch() is None
     assert called == ["slime"]
-    assert rl_mod._SLIME_PATCH_APPLIED is True
+    assert rl_mod._SLIME_PATCH_APPLIED
     assert "musa_titan.rl.miles_musa" not in sys.modules
 
 
@@ -70,7 +69,7 @@ def test_slime_opt_in_ignores_miles_token(rl_mod, monkeypatch):
     monkeypatch.setenv("SLIME_MUSA_PATCH_AT_STARTUP", "miles")
 
     rl_mod.apply_patch()
-    assert rl_mod._SLIME_PATCH_APPLIED is False
+    assert not rl_mod._SLIME_PATCH_APPLIED
     assert "musa_titan.rl.slime_musa" not in sys.modules
     assert "musa_titan.rl.miles_musa" not in sys.modules
 
@@ -106,14 +105,18 @@ def test_sitecustomize_calls_apply_rl_patch(monkeypatch, value):
     assert called == ["rl"]
 
 
-def test_sitecustomize_ignores_miles_token_on_slime_env(monkeypatch):
+@pytest.mark.parametrize("value", [None, "0", "miles"])
+def test_sitecustomize_skips_slime_unless_requested(monkeypatch, value):
     import runpy
 
     called = []
     stub = ModuleType("musa_titan")
     stub.apply_rl_patch = lambda: called.append("rl")
     monkeypatch.setitem(sys.modules, "musa_titan", stub)
-    monkeypatch.setenv("SLIME_MUSA_PATCH_AT_STARTUP", "miles")
+    if value is None:
+        monkeypatch.delenv("SLIME_MUSA_PATCH_AT_STARTUP", raising=False)
+    else:
+        monkeypatch.setenv("SLIME_MUSA_PATCH_AT_STARTUP", value)
     monkeypatch.delenv("MILES_MUSA_PATCH_AT_STARTUP", raising=False)
     monkeypatch.delenv("VERL_MUSA_PATCH_AT_STARTUP", raising=False)
     monkeypatch.delenv("MUSA_TITAN_RL_BOOTSTRAPPING", raising=False)
@@ -121,6 +124,38 @@ def test_sitecustomize_ignores_miles_token_on_slime_env(monkeypatch):
 
     runpy.run_path(str(REPO_ROOT / "sitecustomize.py"), run_name="not_sitecustomize")
     assert called == []
+
+
+@pytest.mark.parametrize("guard", ["MUSA_TITAN_RL_BOOTSTRAPPING", "MILES_MUSA_PATCH_BOOTSTRAPPING", "resource_tracker"])
+def test_sitecustomize_preserves_startup_guards(monkeypatch, guard):
+    import runpy
+
+    stub = ModuleType("musa_titan")
+    stub.apply_rl_patch = lambda: pytest.fail("recursive/helper bootstrap")
+    monkeypatch.setitem(sys.modules, "musa_titan", stub)
+    for name in ("PRETRAIN_MUSA_PATCH_AT_STARTUP", "MILES_MUSA_PATCH_AT_STARTUP", "VERL_MUSA_PATCH_AT_STARTUP"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("SLIME_MUSA_PATCH_AT_STARTUP", "1")
+    if guard == "resource_tracker":
+        monkeypatch.setattr(sys, "orig_argv", ["python", "-c", "multiprocessing.resource_tracker"])
+    else:
+        monkeypatch.setenv(guard, "1")
+    runpy.run_path(str(REPO_ROOT / "sitecustomize.py"), run_name="not_sitecustomize")
+
+
+def test_sitecustomize_preserves_pretrain_startup(monkeypatch):
+    import runpy
+
+    called = []
+    stub = ModuleType("musa_titan")
+    stub.apply_pretrain_patch = lambda: called.append("pretrain")
+    stub.apply_rl_patch = lambda: called.append("rl")
+    monkeypatch.setitem(sys.modules, "musa_titan", stub)
+    monkeypatch.setenv("PRETRAIN_MUSA_PATCH_AT_STARTUP", "1")
+    for name in ("MUSA_TITAN_PRETRAIN_BOOTSTRAPPING", "SLIME_MUSA_PATCH_AT_STARTUP", "MILES_MUSA_PATCH_AT_STARTUP", "VERL_MUSA_PATCH_AT_STARTUP"):
+        monkeypatch.delenv(name, raising=False)
+    runpy.run_path(str(REPO_ROOT / "sitecustomize.py"), run_name="not_sitecustomize")
+    assert called == ["pretrain"]
 
 
 def test_apply_rl_patch_wires_megatron_and_opt_in_frameworks(monkeypatch):
@@ -150,12 +185,16 @@ def test_apply_rl_patch_wires_megatron_and_opt_in_frameworks(monkeypatch):
     assert "musa_titan.rl.verl_musa" not in sys.modules
 
     fake_slime = ModuleType("musa_titan.rl.slime_musa")
+    fake_slime.__path__ = [str(REPO_ROOT / "musa_titan/rl/slime_musa")]
+    fake_slime._PATCHING = False
     fake_slime.patch_after_import_slime = lambda: called.append("slime")
+    monkeypatch.setitem(sys.modules, fake_slime.__name__, fake_slime)
+    align = importlib.import_module("musa_titan.rl.slime_musa.rl_align")
+    monkeypatch.setattr(align, "patch_deepseek_v2_support", lambda: called.append("slime_align"))
     fake_miles = ModuleType("musa_titan.rl.miles_musa")
     fake_miles.patch_after_import_miles = lambda: called.append("miles")
     fake_verl = ModuleType("musa_titan.rl.verl_musa")
     fake_verl.patch_after_import_verl = lambda: called.append("verl")
-    monkeypatch.setitem(sys.modules, "musa_titan.rl.slime_musa", fake_slime)
     monkeypatch.setitem(sys.modules, "musa_titan.rl.miles_musa", fake_miles)
     monkeypatch.setitem(sys.modules, "musa_titan.rl.verl_musa", fake_verl)
     monkeypatch.setenv("SLIME_MUSA_PATCH_AT_STARTUP", "1")
@@ -163,10 +202,13 @@ def test_apply_rl_patch_wires_megatron_and_opt_in_frameworks(monkeypatch):
     monkeypatch.setenv("VERL_MUSA_PATCH_AT_STARTUP", "1")
 
     musa_titan.apply_rl_patch()
-    assert called == ["megatron", "sglang", "torch", "megatron", "sglang", "slime", "miles", "verl", "torch"]
-    assert musa_titan.rl._SLIME_PATCH_APPLIED is True
+    assert called == ["megatron", "sglang", "torch", "megatron", "sglang", "slime", "miles", "verl", "slime_align", "torch"]
+    assert musa_titan.rl._SLIME_PATCH_APPLIED
     assert musa_titan.rl._MILES_PATCH_APPLIED is True
     assert musa_titan.rl._VERL_PATCH_APPLIED is True
+
+    import inspect
+    assert not inspect.signature(musa_titan.apply_rl_patch).parameters
 
 
 def _load_slime_musa(monkeypatch):
@@ -213,13 +255,19 @@ def _load_slime_musa(monkeypatch):
         sys.modules.pop(name, None)
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
+    for name in list(sys.modules):
+        if name.startswith("musa_titan.rl.slime_musa.rl_align"):
+            sys.modules.pop(name)
     return importlib.import_module("musa_titan.rl.slime_musa")
 
 
 @pytest.fixture
 def slime_musa(monkeypatch):
     module = _load_slime_musa(monkeypatch)
+    monkeypatch.delenv("USE_RL_ALIGNED_LOG_PROB", raising=False)
+    monkeypatch.delenv("USE_RL_ALIGNED_MOE", raising=False)
     monkeypatch.setattr(module, "_PATCHING", False)
+    monkeypatch.setattr(module, "_PATCHED", False)
     monkeypatch.setattr(module, "slime_update_weight_module", None)
     monkeypatch.delenv("SLIME_PATH", raising=False)
     monkeypatch.delenv("MEGATRON_PATH", raising=False)
@@ -281,7 +329,8 @@ def test_patch_after_import_slime_installs_weight_update_hooks(slime_musa, monke
     fake_tensor.update_weights_from_distributed = official_update
     monkeypatch.setenv("SLIME_PATH", "/test/slime")
     monkeypatch.setenv("MEGATRON_PATH", "/test/megatron")
-    monkeypatch.setattr(sys, "path", ["/existing"])
+    existing_path = ["/existing", *sys.path]
+    monkeypatch.setattr(sys, "path", existing_path.copy())
 
     def import_module(name):
         imported.append(name)
@@ -302,7 +351,7 @@ def test_patch_after_import_slime_installs_weight_update_hooks(slime_musa, monke
     assert imported == ["slime.backends.megatron_utils.update_weight.update_weight_from_distributed"]
     assert slime_musa.slime_path == "/test/slime"
     assert slime_musa.megatron_patch == "/test/megatron"
-    assert sys.path == ["/test/megatron", "/test/slime", "/existing"]
+    assert sys.path == ["/test/megatron", "/test/slime", *existing_path]
     assert slime_musa.slime_update_weight_module is fake_update
     assert fake_update.connect_rollout_engines_from_distributed is slime_musa.patched_connect_rollout_engines_from_distributed
     assert fake_update.update_weights_from_distributed is slime_musa.patched_slime_update_weights_from_distributed
@@ -321,7 +370,7 @@ def test_patch_after_import_slime_is_reentrant_during_slime_import(slime_musa, m
     fake_update.connect_rollout_engines_from_distributed = official_connect
     fake_update.update_weights_from_distributed = official_update
     monkeypatch.setenv("SLIME_PATH", "/test/slime")
-    monkeypatch.setattr(sys, "path", ["/existing"])
+    monkeypatch.setattr(sys, "path", ["/existing", *sys.path])
     reentered = []
 
     def import_module(name):

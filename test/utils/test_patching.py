@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 helpers = runpy.run_path(str(ROOT / "musa_titan/utils/patching.py"))
 replace_attr = helpers["replace_attr"]
 replace_source_fragment = helpers["replace_source_fragment"]
@@ -131,6 +131,26 @@ class PatchingTest(unittest.TestCase):
                       "branch=test-branch", "commit=" + "d" * 40,
                       "commit_date=2026-09-08T12:00:00+08:00", "runtime:"):
             self.assertIn(value, output.getvalue())
+
+    def test_optional_runtime_versions(self):
+        for kwargs in ({}, {"commits": {"transformer_engine": "2.20.2"}}):
+            with self.subTest(kwargs=kwargs), redirect_stdout(StringIO()) as output:
+                owner = SimpleNamespace(step=lambda: 0)
+                replace_attr(
+                    owner, "step", lambda: 1,
+                    reason="Test optional runtime versions",
+                    authored=self.authored(("megatron", "transformer_engine")),
+                    upstream_path="megatron.test.step",
+                    current_path="test/utils/test_patching.py",
+                    commit_branch_verified=True,
+                    **kwargs,
+                )
+                self.assertEqual(owner.step(), 1)
+                self.assertIn("megatron: branch=test-branch", output.getvalue())
+                if kwargs:
+                    self.assertIn("runtime: transformer_engine@2.20.2", output.getvalue())
+                else:
+                    self.assertNotIn("runtime:", output.getvalue())
 
     def test_incomplete_authored_metadata_fails_before_replacement(self):
         invalid = [{}]
