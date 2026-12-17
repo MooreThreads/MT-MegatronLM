@@ -38,6 +38,7 @@ Refer to the [Kimi-K2 1T MoE recipe](https://github.com/MooreThreads/Megatron-MU
 ### Reinforcement learning
 
 - **slime and miles support.** Supports reinforcement learning with [slime](https://github.com/THUDM/slime) and  on Moore Threads GPUs, using Megatron-LM for training and [sglang_musa](https://github.com/sgl-project/sglang/tree/main/python/sglang/srt/hardware_backend/musa) for rollout generation.
+- **Flattened bucket broadcasting for weight updates.** Supports efficient flattened-bucket weight broadcasting in the slime reinforcement learning workflow. This implementation has been merged into the official [slime repository](https://github.com/THUDM/slime/pull/2516).
 - **[Train-Infer-Consistency (TIC)](docs/feature/train-infer-consistency/tic.md).** Supports true on-policy RL by aligning per-token log probabilities between SGLang rollouts and Megatron-LM training.
 
 
