@@ -178,25 +178,7 @@ fi
 
 export no_proxy="127.0.0.1"
 
-# Use absolute paths so the launcher can be started from any working directory.
-runtime_env_template="${SCRIPT_DIR}/runtime_env.yaml"
-runtime_env="$(mktemp "${TMPDIR:-/tmp}/slime-runtime-env.XXXXXX.yaml")"
-trap 'rm -f "$runtime_env"' EXIT
-python3 - "$runtime_env_template" "$runtime_env" "$ENABLE_TIC" <<'PY'
-import os
-import re
-import sys
-from pathlib import Path
-
-template = Path(sys.argv[1]).read_text()
-if sys.argv[3] == "1":
-    template = template.replace("  # TIC: ", "  ")
-names = sorted(set(re.findall(r"\$\{([A-Z][A-Z0-9_]*)\}", template)))
-missing = [name for name in names if name not in os.environ]
-if missing:
-    raise SystemExit("Missing runtime environment variables: " + ", ".join(missing))
-Path(sys.argv[2]).write_text(os.path.expandvars(template))
-PY
+runtime_env=$(python3 "${SCRIPT_DIR}/prepare_runtime_env.py" --enable-tic "$ENABLE_TIC") || exit 1
 HOSTFILE="${HOSTFILE:-${SCRIPT_DIR}/hostfile}"
 if [[ -n "${RAY_HEAD_IP:-}" ]]; then
    HEAD_IP="$RAY_HEAD_IP"
@@ -213,7 +195,7 @@ LOG_FILE="${LOG_DIR}/${SESSION_ID}.log"
 JOB_ID="${SESSION_ID}_$(date +%Y%m%d-%H%M%S)"
 
 RAY_ADDRESS="http://${HEAD_IP}:${RAY_DASHBOARD_PORT}" ray job submit \
-   --runtime-env="$runtime_env" \
+   --runtime-env-json="$runtime_env" \
    --submission-id "$JOB_ID" \
    --no-wait \
    -- python3 train.py \
