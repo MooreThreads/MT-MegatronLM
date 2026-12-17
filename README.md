@@ -38,6 +38,7 @@ Refer to the [Kimi-K2 1T MoE recipe](https://github.com/MooreThreads/Megatron-MU
 ### Reinforcement learning
 
 - **slime and miles support.** Supports reinforcement learning with [slime](https://github.com/THUDM/slime) and  on Moore Threads GPUs, using Megatron-LM for training and [sglang_musa](https://github.com/sgl-project/sglang/tree/main/python/sglang/srt/hardware_backend/musa) for rollout generation.
+- **[Train-Infer-Consistency (TIC)](docs/feature/train-infer-consistency/tic.md).** Supports true on-policy RL by aligning per-token log probabilities between SGLang rollouts and Megatron-LM training.
 
 
 ## Repository layout
