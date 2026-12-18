@@ -4,8 +4,6 @@ import os
 from functools import wraps
 
 import torch
-from mate.flash_attention.backward import flashattn_varlen_bwd_interface
-from mate.mha_interface import flash_attn_with_kvcache
 from torch.autograd.function import once_differentiable
 
 from musa_titan.utils.patching import replace_attr
@@ -14,6 +12,14 @@ from megatron.core.extensions.transformer_engine import TENorm
 from megatron.core.transformer import multi_latent_attention as module
 from megatron.core.transformer.identity_op import IdentityOp
 from megatron.core.transformer.multi_latent_attention import MLASelfAttention, MultiLatentAttention
+
+try:
+    from mate.flash_attention.backward import flashattn_varlen_bwd_interface
+    from mate.mha_interface import flash_attn_with_kvcache
+
+    have_mate_mla = True
+except ImportError:
+    have_mate_mla = False
 
 
 _DEFAULT_PAGE_SIZE = 64
@@ -101,6 +107,9 @@ class _AbsorbedMLAMQAAttention(torch.autograd.Function):
         max_seqlen_kv: int,
         softmax_scale: float,
     ):
+        if not have_mate_mla:
+            raise ImportError("Aligned MLA requires MATE forward and backward kernels.")
+
         num_heads, d_nope = q_nope.shape[1], q_nope.shape[2]
         d_lora = c_kv.shape[-1]
         d_v = kv_up_weight.shape[0] // num_heads - d_nope
@@ -148,6 +157,9 @@ class _AbsorbedMLAMQAAttention(torch.autograd.Function):
     @staticmethod
     @once_differentiable
     def backward(ctx, dout: torch.Tensor):
+        if not have_mate_mla:
+            raise ImportError("Aligned MLA requires MATE forward and backward kernels.")
+
         q_nope, q_pe, c_kv, k_pe, kv_up_weight, out, softmax_lse, cu_q, cu_kv = ctx.saved_tensors
         max_seqlen_q, max_seqlen_kv, softmax_scale, d_v = ctx.meta
         t, num_heads, d_nope = q_nope.shape

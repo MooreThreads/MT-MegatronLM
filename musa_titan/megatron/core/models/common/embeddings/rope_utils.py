@@ -10,8 +10,14 @@ from musa_titan.utils.patching import replace_attr
 from megatron.core.models.common.embeddings import rope_utils as module
 from megatron.core.models.common.embeddings.rotary_pos_embedding import RotaryEmbedding
 from megatron.core.transformer import attention, multi_latent_attention
-from rl_engine.backends.musa.rope import neox
-from rl_engine.backends.musa.rope.interleaved import interleaved_rope
+
+try:
+    from rl_engine.backends.musa.rope import neox
+    from rl_engine.backends.musa.rope.interleaved import interleaved_rope
+
+    have_rl_kernel_rope = True
+except ImportError:
+    have_rl_kernel_rope = False
 
 
 @wraps(RotaryEmbedding.forward)
@@ -38,6 +44,9 @@ def _get_bf16_cos_sin_cache(self, max_seq_len, offset):
 @wraps(module.apply_rotary_pos_emb)
 def apply_rotary_pos_emb(*args, **kwargs):
     if os.getenv("USE_RL_ALIGNED_ATTENTION") == "1":
+        if not have_rl_kernel_rope:
+            raise ImportError("Aligned RoPE requires RL-Kernel NeoX and interleaved RoPE.")
+
         t, freqs = args[:2]
         cu_seqlens = kwargs["cu_seqlens"]
         mla_rotary_interleaved = kwargs.get("mla_rotary_interleaved", False)

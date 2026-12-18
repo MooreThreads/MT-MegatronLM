@@ -7,13 +7,22 @@ import torch
 
 from musa_titan.utils.patching import replace_attr
 
-from rl_engine.backends.musa.logprob.log_softmax import log_softmax
 from slime.utils import ppo_utils as module
+
+try:
+    from rl_engine.backends.musa.logprob.log_softmax import log_softmax
+
+    have_rl_kernel_log_softmax = True
+except ImportError:
+    have_rl_kernel_log_softmax = False
 
 
 @wraps(module._calculate_log_probs_and_entropy_chunk)
 def _calculate_log_probs_and_entropy_chunk(*args, **kwargs):
     if os.getenv("USE_RL_ALIGNED_LOG_PROB") == "1":
+        if not have_rl_kernel_log_softmax:
+            raise ImportError("USE_RL_ALIGNED_LOG_PROB=1 requires RL-Kernel log_softmax.")
+
         logits, tokens, tp_group = args[:3]
         with_entropy = kwargs["with_entropy"]
         with_entropy_grad = kwargs.get("with_entropy_grad", True)
