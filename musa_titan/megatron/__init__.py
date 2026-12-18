@@ -106,7 +106,6 @@ def apply_patch():
     from . import checkpointing
     from . import profiling_annotation
     from . import linear_with_grad_accumulation_and_async_allreduce
-    from . import rotary_pos_embedding
     from . import p2p_communication
     from . import fused_bias_swiglu
     from . import utils
