@@ -2,3 +2,16 @@
 	path = third_party/Megatron-LM
 	url = https://sh-code.mthreads.com/ai/Megatron-LM.git
 	branch = core_v0.20.0
+[submodule "third_party/slime"]
+	path = third_party/slime
+	url = https://github.com/THUDM/slime.git
+	branch = main
+	# commit = 7acc88139631af1678dddb2abf7430c29135d26e
+[submodule "third_party/verl"]
+	path = third_party/verl
+	url = https://github.com/verl-project/verl.git
+	branch = v0.9.1
+[submodule "third_party/miles"]
+	path = third_party/miles
+	url = https://github.com/radixark/miles.git
+	branch = v0.1.0
